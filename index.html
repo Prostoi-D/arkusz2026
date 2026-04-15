@@ -1,0 +1,76 @@
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Pola figur</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<header>
+    <h2>Pola figur płaskich</h2>
+</header>
+
+<main>
+    <nav>
+        <h3>MENU</h3>
+        <ul>
+            <li><a href="index.html">Prostokąt i trójkąt</a></li>
+            <li><a href="kolo.html">Okrąg i koło</a></li>
+        </ul>
+    </nav>
+
+    <section>
+        <img id="duzyObraz" src="1d.bmp" alt="Figura"><br>
+
+        <img src="1m.bmp" alt="Wybierz trójkąt" class="miniatura" onclick="wybierzFigure('trojkat')">
+        <img src="2m.bmp" alt="Wybierz prostokąt" class="miniatura" onclick="wybierzFigure('prostokat')">
+    </section>
+
+    <aside>
+        <h3>Pole prostokąta / pole trójkąta</h3>
+
+        <label for="a">Bok prostokąta / podstawa trójkąta:</label><br>
+        <input type="number" id="a"><br>
+
+        <label for="b">Drugi bok prostokąta / wysokość trójkąta:</label><br>
+        <input type="number" id="b"><br>
+
+        <button onclick="oblicz()">Oblicz</button>
+
+        <p id="wynik"></p>
+    </aside>
+</main>
+
+<footer>
+    <p>Autor: ja</p>
+</footer>
+
+<script>
+function wybierzFigure(figura) {
+    let obraz = document.getElementById("duzyObraz");
+
+    if (figura === "trojkat") {
+        obraz.src = "1d.bmp";
+    } else {
+        obraz.src = "2d.bmp";
+    }
+}
+
+function oblicz() {
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let obraz = document.getElementById("duzyObraz").src;
+    let wynik = document.getElementById("wynik");
+
+    if (obraz.includes("2d.bmp")) {
+     
+        wynik.innerHTML = "Pole prostokąta: " + (a * b);
+    } else {
+     
+        wynik.innerHTML = "Pole trójkąta: " + (0.5 * a * b);
+    }
+}
+</script>
+
+</body>
+</html>
